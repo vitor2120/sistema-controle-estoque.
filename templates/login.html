@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Entrar | Mercado Controle</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body class="login-page"><main class="login-card">
+  <div class="login-logo">🛒</div><h1>Mercado Controle</h1><p>Entre para gerenciar seu estoque.</p>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+  <form method="post">
+    <label for="username">Usuário</label><input id="username" name="username" required autocomplete="username" placeholder="Seu usuário">
+    <label for="password">Senha</label><input id="password" type="password" name="password" required autocomplete="current-password" placeholder="Sua senha">
+    <button class="btn full" type="submit">Entrar</button>
+  </form>
+  <small>Primeiro acesso: admin / admin123</small>
+</main></body></html>

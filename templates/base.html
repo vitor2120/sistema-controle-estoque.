@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mercado Controle{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-icon">🛒</span><span>Mercado<br>Controle</span></a>
+    <nav>
+      <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">⌂ <span>Início</span></a>
+      <a href="{{ url_for('products') }}" class="{% if request.endpoint in ['products','new_product','edit_product'] %}active{% endif %}">▣ <span>Produtos</span></a>
+      <a href="{{ url_for('alerts') }}" class="{% if request.endpoint == 'alerts' %}active{% endif %}">♧ <span>Alertas</span></a>
+      <a href="{{ url_for('movements') }}" class="{% if request.endpoint == 'movements' %}active{% endif %}">⇄ <span>Movimentações</span></a>
+    </nav>
+    <a class="logout" href="{{ url_for('logout') }}">↪ <span>Sair</span></a>
+  </aside>
+  <main class="main">
+    <header class="topbar"><span>Área de controle</span><span class="user">● &nbsp; {{ session.get('username', '') }}</span></header>
+    <div class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+</body>
+</html>

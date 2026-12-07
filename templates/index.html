@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Início | Mercado Controle{% endblock %}
+{% block content %}
+<h1>Bem-vindo ao Mercado Controle!</h1><p class="subtitle">Organize seu estoque de forma simples e rápida.</p>
+<div class="stats">
+  <article class="stat blue"><div class="stat-symbol">▣</div><div><strong>{{ total }}</strong><span>Produtos cadastrados</span></div></article>
+  <article class="stat orange"><div class="stat-symbol">⚠</div><div><strong>{{ low_stock }}</strong><span>Com estoque baixo</span></div></article>
+</div>
+<h2 class="section-title">Ações principais</h2>
+<div class="quick-actions">
+  <a class="quick blue-bg" href="{{ url_for('new_product') }}">▣<span>Cadastrar<br>Produto</span></a>
+  <a class="quick green-bg" href="{{ url_for('products') }}">☷<span>Consultar<br>Produtos</span></a>
+  <a class="quick orange-bg" href="{{ url_for('alerts') }}">♧<span>Ver Alertas</span></a>
+</div>
+<div class="success-note">✓ &nbsp; Sistema funcionando normalmente!</div>
+<section class="panel recent"><h2>Produtos cadastrados</h2>
+{% if recent %}<ul>{% for product in recent %}<li><span>{{ product.name }}</span><span>{{ product.quantity }} unidades</span></li>{% endfor %}</ul>{% else %}<p class="muted">Ainda não há produtos cadastrados.</p>{% endif %}
+</section>
+{% endblock %}

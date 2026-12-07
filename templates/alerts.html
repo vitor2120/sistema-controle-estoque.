@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Alertas | Mercado Controle{% endblock %}
+{% block content %}<h1>Alertas de Estoque</h1><p class="subtitle">Acompanhe os produtos que precisam de reposição.</p>
+{% if products %}<div class="alert-banner">⚠ Atenção! {{ products|length }} produto(s) estão com estoque baixo.</div>
+<div class="table-wrap"><table><thead><tr><th>Produto</th><th>Quantidade atual</th><th>Estoque mínimo</th><th>Status</th><th></th></tr></thead><tbody>
+{% for product in products %}<tr><td><strong>{{ product.name }}</strong></td><td>{{ product.quantity }}</td><td>{{ product.minimum_stock }}</td><td>{% if product.quantity == 0 %}<span class="badge critical">Crítico</span>{% else %}<span class="badge low">Atenção</span>{% endif %}</td><td><a class="small-btn" href="{{ url_for('edit_product', product_id=product.id) }}">Atualizar</a></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="success-note">✓ Nenhum produto com estoque baixo no momento.</div>{% endif %}
+{% endblock %}

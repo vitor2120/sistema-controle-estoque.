@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Movimentações | Mercado Controle{% endblock %}
+{% block content %}<h1>Movimentações de Estoque</h1><p class="subtitle">Registre entradas e saídas para manter as quantidades atualizadas.</p>
+<form class="form-panel compact" method="post"><div class="form-grid">
+<div class="field full"><label for="product_id">Produto *</label><select id="product_id" name="product_id" required>{% for product in products %}<option value="{{ product.id }}">{{ product.name }} — {{ product.quantity }} unidades</option>{% endfor %}</select></div>
+<div class="field"><label for="movement_type">Tipo de movimentação *</label><select id="movement_type" name="movement_type"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></div>
+<div class="field"><label for="quantity">Quantidade *</label><input id="quantity" name="quantity" type="number" min="1" step="1" required></div>
+</div><div class="form-footer"><span class="muted">A saída não pode ultrapassar o estoque disponível.</span><button class="btn success" type="submit" {% if not products %}disabled{% endif %}>Registrar movimentação</button></div></form>
+<h2 class="section-title">Histórico recente</h2><div class="table-wrap"><table><thead><tr><th>Data</th><th>Produto</th><th>Tipo</th><th>Quantidade</th></tr></thead><tbody>
+{% for movement in movements %}<tr><td>{{ movement.created_at[:16].replace('T', ' ') }}</td><td>{{ movement.product_name }}</td><td>{{ 'Entrada' if movement.movement_type == 'entrada' else 'Saída' }}</td><td>{{ movement.quantity }}</td></tr>{% else %}<tr><td colspan="4" class="empty">Nenhuma movimentação registrada.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
